@@ -1,8 +1,13 @@
 """Tools that interface with MCP servers."""
 
-from typing import Any
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from .base import Tool
-from ..utils.connections import MCPConnection
+
+if TYPE_CHECKING:
+    from ..utils.connections import MCPConnection
 
 
 class MCPTool(Tool):
@@ -11,7 +16,7 @@ class MCPTool(Tool):
         name: str,
         description: str,
         input_schema: dict[str, Any],
-        connection: "MCPConnection",
+        connection: MCPConnection,
     ):
         super().__init__(
             name=name, description=description, input_schema=input_schema
